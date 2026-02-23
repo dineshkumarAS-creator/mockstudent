@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — IrisAI Clinical Education v2
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Core palette — Clinical Midnight */
+  --iris-void: #020408;
+  --iris-deep: #050814;
+  --iris-navy: #081224;
+  --iris-surface: #0D1B32;
+  --iris-elevated: #12243E;
+  --iris-border: rgba(32, 72, 140, 0.4);
+  --iris-border-glow: rgba(6, 182, 212, 0.3);
+
+  /* Clinical Accents */
+  --clinical-cyan: #06B6D4;
+  --clinical-cyan-glow: rgba(6, 182, 212, 0.4);
+  --clinical-red: #EF4444;
+  --clinical-red-glow: rgba(239, 68, 68, 0.4);
+  --clinical-amber: #F59E0B;
+  --clinical-emerald: #10B981;
+
+  /* Typography Scale */
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* Radius */
+  --r-sm: 0.5rem;
+  --r-md: 0.875rem;
+  --r-lg: 1.25rem;
+  --r-xl: 1.75rem;
+
+  /* Grid & Texture */
+  --grid-color: rgba(32, 72, 140, 0.2);
+  --grid-size: 32px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ══════════════════════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--iris-void);
+  color: #E2E8F0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.clinical-bg {
+  background: var(--iris-void);
+  position: relative;
+}
+
+.clinical-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 30%, transparent 100%);
+  opacity: 0.5;
+}
+
+.clinical-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(6, 182, 212, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, rgba(239, 68, 68, 0.05) 0%, transparent 70%);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   COMPONENTS
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.glass-panel {
+  background: rgba(13, 27, 50, 0.7);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--iris-border);
+  border-radius: var(--r-xl);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel:hover {
+  border-color: var(--iris-border-glow);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 20px var(--clinical-cyan-glow);
+}
+
+.blueprint-panel {
+  background: #020408;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.blueprint-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.text-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clinical-cyan);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-clinical {
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: var(--r-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-clinical-primary {
+  background: linear-gradient(135deg, var(--clinical-cyan), #2563EB);
+  color: white;
+  box-shadow: 0 10px 25px var(--clinical-cyan-glow);
+}
+
+.btn-clinical-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px var(--clinical-cyan-glow);
+}
+
+.btn-clinical-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--iris-border);
+  color: #94a3b8;
+}
+
+.btn-clinical-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border-color: var(--iris-border-glow);
+}
+
+.scan-bar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.scan-bar-fill {
+  height: 100%;
+  background: var(--clinical-cyan);
+  box-shadow: 0 0 10px var(--clinical-cyan-glow);
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Custom Animations ── */
+@keyframes pulse-cyan {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--clinical-cyan-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--clinical-cyan-glow);
+  }
+}
+
+.animate-pulse-cyan {
+  animation: pulse-cyan 2s infinite;
+}
+
+@keyframes draw-path {
+  from {
+    stroke-dashoffset: 100%;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw {
+  stroke-dasharray: 100%;
+  animation: draw-path 1.5s ease-out forwards;
+}
